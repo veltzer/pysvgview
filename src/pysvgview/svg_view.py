@@ -1,7 +1,6 @@
-""""
+""" "
 svg_view.py
 """
-
 
 import enum
 import os
@@ -44,8 +43,7 @@ class SvgWidget(QSvgWidget):
             self.defViewBox = renderer.viewBoxF()
 
     def center(self) -> None:
-        self.scale = max(float(self.defViewBox.width()) / self.width(),
-                         float(self.defViewBox.height()) / self.height())
+        self.scale = max(float(self.defViewBox.width()) / self.width(), float(self.defViewBox.height()) / self.height())
         self.center_x = self.defViewBox.center().x()
         self.center_y = self.defViewBox.center().y()
         self.update_view_box(self.size())
@@ -84,9 +82,12 @@ class SvgWidget(QSvgWidget):
         self.center()
 
     def update_location(self, pos: QPoint) -> None:
-        self.location_changed.emit(QPointF(
-            (pos.x() - self.width() / 2) * self.scale + self.center_x,
-            (pos.y() - self.height() / 2) * self.scale + self.center_y))
+        self.location_changed.emit(
+            QPointF(
+                (pos.x() - self.width() / 2) * self.scale + self.center_x,
+                (pos.y() - self.height() / 2) * self.scale + self.center_y,
+            )
+        )
 
     @typing.override
     def wheelEvent(self, a0: QWheelEvent | None) -> None:
@@ -135,7 +136,6 @@ class SvgWidget(QSvgWidget):
 
 
 class MainWindow(QMainWindow):
-
     def show_location(self, point: QPointF) -> None:
         self.statusbar.showMessage(f"{point.x()} {point.y()}")
 
@@ -169,11 +169,7 @@ class MainWindow(QMainWindow):
         self.tabs.setCurrentIndex((self.tabs.currentIndex() - 1) % self.tabs.count())
 
     def open(self) -> None:
-        path, _ = QFileDialog.getOpenFileName(
-            self,
-            "Open File",
-            filter="Svg documents (*.svg);;Any files (*.*)"
-        )
+        path, _ = QFileDialog.getOpenFileName(self, "Open File", filter="Svg documents (*.svg);;Any files (*.*)")
         if path:
             self.load(path)
 
